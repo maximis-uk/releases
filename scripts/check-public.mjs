@@ -108,7 +108,11 @@ const isClean = (value) => findAll(value, false).length === 0;
 
 // Whether a name may be printed: clean with the URL mask and without it, so a path inside a
 // URL-like archive name still hides the display. Hiding too much only costs a readable label.
-const isPrintable = (value) => isClean(value) && findAll(value, false, true).length === 0;
+// The display check also hides any name holding two backslashes or a home or Users folder, however
+// the rest is spelt, since only a label is lost.
+const DISPLAY_RES = [new RegExp(BS.repeat(4)), new RegExp('/(?:ho' + 'me|Us' + 'ers)/', 'i')];
+const isPrintable = (value) =>
+  isClean(value) && findAll(value, false, true).length === 0 && !DISPLAY_RES.some((re) => re.test(value));
 
 // A name, then each part of it between exclamation marks (the archive separator), each on its own,
 // so a URL in one archive name cannot mask a path in the next.

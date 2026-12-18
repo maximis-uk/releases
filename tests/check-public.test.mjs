@@ -271,6 +271,25 @@ for (const [rule, value] of [
   });
 }
 
+for (const [rule, value] of [
+  ['unc-path', '\\' + '\\build\\(private)\\docs'],
+  ['home-path', '/ho' + 'me/(private)/docs'],
+  ['unc-path', '\\' + '\\build\\ (private)\\docs'],
+  ['home-path', '/ho' + 'me/ (private)/docs'],
+  ['home-path', '/ho' + 'me//(private)/docs'],
+]) {
+  for (const prefix of ['', 'https://example.org/repo.zip!']) {
+    test(`a child finding under a ${rule} entry whose folder starts with a parenthesis is hidden${prefix ? ', after a URL' : ''}`, () => {
+      const inner = makeZip([{ name: 'child.txt', data: SAMPLES['drive-backslash'][0] + '\n' }]);
+      const r = scanOne((d) => fs.writeFileSync(path.join(d, 'outer.zip'), makeZip([{ name: prefix + value, data: inner }])));
+      assert.equal(r.code, 1);
+      assert.match(r.out, /^item-\d+:1: drive-path$/m);
+      assert.doesNotMatch(r.all, /private/);
+      assertNoValues(r);
+    });
+  }
+}
+
 test('every entry inside an archive whose own name holds a path is hidden', () => {
   const inner = makeZip([{ name: 'readme.txt', data: 'clean\n' }]);
   const outerName = '\\' + '\\build\\!private/inner.zip';
