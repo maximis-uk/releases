@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products } from '../data/products';
+import { loadReleases } from '../lib/releases';
+
+const releases = await loadReleases();
+const pages = import.meta.glob('./*.astro');
+---
+
+<Layout title="Maximis tools">
+  <div class="masthead">
+    <h1>Tools</h1>
+    <svg viewBox="0 0 420 160" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <g transform="skewX(-32)">
+        <path fill="#1a555b" d="M110 0h74v160h-74z" />
+        <path fill="#53cbb4" d="M184 0h74v160h-74z" />
+        <path fill="#baf3de" d="M258 0h74v160h-74z" />
+        <path fill="#ffac62" d="M332 0h74v160h-74z" />
+        <path fill="#ed7143" d="M406 0h74v160h-74z" />
+        <path fill="#102f38" opacity=".35" d="M110 0l148 160h148L258 0z" />
+      </g>
+    </svg>
+  </div>
+  <p class="intro">Tools from Maximis for Dataverse and Dynamics 365. The analyser builds a catalogue of an implementation from its solutions and source code. The skills let a coding assistant work on Power Platform and answer questions from that catalogue. The UI Framework controls model-driven forms from rules held in Dataverse.</p>
+  {products.map(product => (
+    <ProductCard
+      product={product}
+      releases={releases}
+      hasPage={`.${product.page.slice(0, -1)}.astro` in pages}
+    />
+  ))}
+</Layout>
+
+<style>
+  .masthead {
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: var(--ink);
+    color: #fafaf5;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+  h1 { margin: 0; padding: clamp(1.75rem, 4vw, 3rem); }
+  .intro { max-width: 44rem; font-size: 1.15rem; line-height: 1.55; margin: 1.5rem 0 .5rem; }
+  svg { position: absolute; right: 0; width: 49%; height: 100%; }
+</style>

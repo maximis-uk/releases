@@ -1,0 +1,54 @@
+---
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const hasReleases = Object.keys(import.meta.glob('../pages/releases.astro')).length > 0;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <a href="/" class="brand">Maximis</a>
+        {hasReleases && <a href="/releases/">Releases</a>}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --ink: #102f38;
+    --muted: #455e64;
+    --rule: #c4d2cf;
+    --accent: #006257;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: #fafaf5;
+  }
+
+  body { margin: 0; }
+  nav, main { width: min(90%, 66rem); margin-inline: auto; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding-block: 1.6rem; }
+  .brand { color: var(--ink); font-size: 1.45rem; font-weight: 750; letter-spacing: -.045em; text-decoration: none; }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: .13em; }
+  :focus-visible { outline: 3px solid #b84618; outline-offset: 4px; }
+  ::selection { background: #b7efe1; color: var(--ink); }
+  main { padding-bottom: 4rem; }
+  h1 { font: normal clamp(3rem, 7vw, 5.75rem)/1.1 Georgia, serif; letter-spacing: -.045em; }
+</style>

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { loadReleases } from '../lib/releases';
+
+const releases = (await loadReleases())
+  .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+const versionOf = (tag: string) => tag.replace(/^.*?-v(?=\d)/, '');
+---
+
+<Layout title="Releases - Maximis tools">
+  <h1>Releases</h1>
+  {releases.length === 0 && <p>No releases yet.</p>}
+  {releases.map(release => (
+    <article data-release={release.tag}>
+      <h2>{release.name}</h2>
+      <p class="meta">
+        Version <span data-version={versionOf(release.tag)}>{versionOf(release.tag)}</span>
+        {' · '}
+        <time datetime={release.publishedAt}>{release.publishedAt.slice(0, 10)}</time>
+        {' · '}
+        <a class="release-link" href={release.htmlUrl}>GitHub release</a>
+      </p>
+      <div class="notes" set:html={release.bodyHtml} />
+    </article>
+  ))}
+</Layout>
+
+<style>
+  article { padding: 1.25rem 0; border-top: 1px solid #0001; }
+  h2 { margin: 0 0 .25rem; }
+  .meta { margin: 0 0 .75rem; opacity: .75; }
+</style>

@@ -1,0 +1,100 @@
+[
+  {
+    "tag_name": "ppanalyser-v1.9.0",
+    "name": "ppanalyser-1.9.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-04T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/ppanalyser-v1.9.0",
+    "body_html": "<p>Notes for ppanalyser-1.9.0</p>",
+    "assets": [
+      {
+        "name": "ppanalyser-1.9.0.zip",
+        "browser_download_url": "https://example.org/download/ppanalyser-v1.9.0/ppanalyser-1.9.0.zip"
+      }
+    ]
+  },
+  {
+    "tag_name": "quartz-v2.1.0",
+    "name": "quartz-2.1.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-03T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/quartz-v2.1.0",
+    "body_html": "<p>Notes for quartz-2.1.0</p>",
+    "assets": [
+      {
+        "name": "quartz-2.1.0.zip",
+        "browser_download_url": "https://example.org/download/quartz-v2.1.0/quartz-2.1.0.zip"
+      }
+    ]
+  },
+  {
+    "tag_name": "ppanalyser-v1.10.0",
+    "name": "ppanalyser-1.10.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-02T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/ppanalyser-v1.10.0",
+    "body_html": "<p>Notes for ppanalyser-1.10.0</p>",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "browser_download_url": "https://example.org/download/ppanalyser-v1.10.0/checksums.txt"
+      },
+      {
+        "name": "ppanalyser-1.10.0.zip",
+        "browser_download_url": "https://example.org/download/ppanalyser-v1.10.0/ppanalyser-1.10.0.zip"
+      },
+      {
+        "name": "ppanalyser-1.10.0-extras.zip",
+        "browser_download_url": "https://example.org/download/ppanalyser-v1.10.0/ppanalyser-1.10.0-extras.zip"
+      }
+    ]
+  },
+  {
+    "tag_name": "quartz-v2.0.0",
+    "name": "quartz-2.0.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-01T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/quartz-v2.0.0",
+    "body_html": "<p>Notes for quartz-2.0.0</p>",
+    "assets": [
+      {
+        "name": "quartz-2.0.0.zip",
+        "browser_download_url": "https://example.org/download/quartz-v2.0.0/quartz-2.0.0.zip"
+      }
+    ]
+  },
+  {
+    "tag_name": "ppanalyser-v4.0.0",
+    "name": "ppanalyser-4.0.0",
+    "draft": true,
+    "prerelease": false,
+    "published_at": null,
+    "html_url": "https://example.org/releases/tag/ppanalyser-v4.0.0",
+    "body_html": "<p>Notes for ppanalyser-4.0.0</p>",
+    "assets": [
+      {
+        "name": "ppanalyser-4.0.0.zip",
+        "browser_download_url": "https://example.org/download/ppanalyser-v4.0.0/ppanalyser-4.0.0.zip"
+      }
+    ]
+  },
+  {
+    "tag_name": "quartz-v3.0.0",
+    "name": "quartz-3.0.0",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-12-06T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/quartz-v3.0.0",
+    "body_html": "<p>Notes for quartz-3.0.0</p>",
+    "assets": [
+      {
+        "name": "quartz-3.0.0.zip",
+        "browser_download_url": "https://example.org/download/quartz-v3.0.0/quartz-3.0.0.zip"
+      }
+    ]
+  }
+]

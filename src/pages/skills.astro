@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Skills - Maximis tools">
+  <h1>Skills</h1>
+  <p class="lead">Two skills for coding assistants working on Dataverse and Dynamics 365. Both are <span class="coming">coming</span>.</p>
+
+  <section id="powerplatform">
+    <h2>powerplatform</h2>
+    <p>For work on Dataverse, model-driven and canvas apps, cloud flows, Power Pages, solutions, plugins, security and environments.</p>
+    <p>It is a layer over <a href="https://github.com/microsoft/power-platform-skills">Microsoft's Power Platform skills</a>, which create new apps, flows and other components. It adds the Power Platform MCP, which inspects and changes what already exists in an environment through the Dataverse Web API, and Maximis's way of working on Power Platform projects.</p>
+    <h3>Installing</h3>
+    <ol>
+      <li>Install Microsoft's Power Platform marketplace first.</li>
+      <li>Install the powerplatform skill.</li>
+    </ol>
+    <p>The Power Platform MCP is installed only through the powerplatform skill, which downloads and runs it. It has no separate download. It needs Windows and the .NET 10 runtime. Its versions are listed on <a href="/releases/">Releases</a>.</p>
+  </section>
+
+  <section id="ppanalyser">
+    <h2>ppanalyser</h2>
+    <p>Answers questions about an implementation catalogued by the <a href="/analyser/">Power Platform Analyser</a>: what runs when a record is updated, where an error comes from, and what a change would affect. Requires the analyser's hosted service.</p>
+  </section>
+</Layout>
+
+<style>
+  .lead { font-size: 1.25rem; line-height: 1.5; max-width: 44rem; }
+  section { max-width: 44rem; line-height: 1.6; }
+  h2 { margin-top: 2.5rem; letter-spacing: -.03em; }
+  .coming { color: var(--muted); font-weight: 600; }
+</style>

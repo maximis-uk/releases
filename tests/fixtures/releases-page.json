@@ -1,0 +1,62 @@
+[
+  {
+    "tag_name": "ppanalyser-v1.2.0",
+    "name": "ppanalyser-1.2.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-05T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/ppanalyser-v1.2.0",
+    "body_html": "<p>Analyser notes</p>",
+    "assets": [
+      {
+        "name": "ppanalyser-1.2.0.zip",
+        "browser_download_url": "https://example.org/download/ppanalyser-v1.2.0/ppanalyser-1.2.0.zip"
+      }
+    ]
+  },
+  {
+    "tag_name": "ppmcp-v0.3.4",
+    "name": "ppmcp-0.3.4",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-10T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/ppmcp-v0.3.4",
+    "body_html": "<p>Notes for the MCP release</p><ul><li>First listed change</li></ul>",
+    "assets": [
+      {
+        "name": "ppmcp-0.3.4.zip",
+        "browser_download_url": "https://example.org/download/ppmcp-v0.3.4/ppmcp-0.3.4.zip"
+      }
+    ]
+  },
+  {
+    "tag_name": "ppmcp-v0.3.2",
+    "name": "ppmcp-0.3.2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-01T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/ppmcp-v0.3.2",
+    "body_html": "<p>Older MCP notes</p>",
+    "assets": [
+      {
+        "name": "ppmcp-0.3.2.zip",
+        "browser_download_url": "https://example.org/download/ppmcp-v0.3.2/ppmcp-0.3.2.zip"
+      }
+    ]
+  },
+  {
+    "tag_name": "ppmcp-v0.4.0-draft",
+    "name": "draft",
+    "draft": true,
+    "prerelease": false,
+    "published_at": "2026-12-11T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/ppmcp-v0.4.0-draft",
+    "body_html": "<p>Hidden draft</p>",
+    "assets": [
+      {
+        "name": "x.zip",
+        "browser_download_url": "https://example.org/download/ppmcp-v0.4.0-draft/x.zip"
+      }
+    ]
+  }
+]

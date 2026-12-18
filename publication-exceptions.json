@@ -1,0 +1,170 @@
+[
+  {
+    "sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
+    "rule": "drive-path",
+    "count": 8,
+    "evidence": ".playwright/node/win32_x64/node.exe in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
+    "rule": "file-url",
+    "count": 40,
+    "evidence": ".playwright/node/win32_x64/node.exe in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
+    "rule": "unc-path",
+    "count": 3,
+    "evidence": ".playwright/node/win32_x64/node.exe in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "bc61beda37a808eef27d39ce684baa792f6d17737a25a432b1a84d3b591ab815",
+    "rule": "home-path",
+    "count": 9,
+    "evidence": ".playwright/package/bin/install_webkit_wsl.ps1 in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+    "rule": "drive-path",
+    "count": 2,
+    "evidence": ".playwright/package/lib/coreBundle.js in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+    "rule": "file-url",
+    "count": 8,
+    "evidence": ".playwright/package/lib/coreBundle.js in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+    "rule": "home-path",
+    "count": 2,
+    "evidence": ".playwright/package/lib/coreBundle.js in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "75f1431ea7ee00b2b291a0a72d4fa1c07ae04d999f21a00cd03b8f454a5840fc",
+    "rule": "drive-path",
+    "count": 5,
+    "evidence": ".playwright/package/lib/utilsBundle.js in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "75f1431ea7ee00b2b291a0a72d4fa1c07ae04d999f21a00cd03b8f454a5840fc",
+    "rule": "file-url",
+    "count": 6,
+    "evidence": ".playwright/package/lib/utilsBundle.js in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "75f1431ea7ee00b2b291a0a72d4fa1c07ae04d999f21a00cd03b8f454a5840fc",
+    "rule": "unc-path",
+    "count": 1,
+    "evidence": ".playwright/package/lib/utilsBundle.js in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "56b9c6a50c09dfac28eea5ec3e76c8ae85a26009b20ebac9928959cf3c3312bb",
+    "rule": "file-url",
+    "count": 8,
+    "evidence": ".playwright/package/lib/vite/dashboard/assets/codeMirrorModule-CQ8RZGBm.js in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "44cc2e8413f941b4ce136fae229ce375a0bfe15e9f1172dc0deb0230791149f4",
+    "rule": "file-url",
+    "count": 8,
+    "evidence": ".playwright/package/lib/vite/recorder/assets/codeMirrorModule-DK72OMRi.js in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "0da75d228abc1d8b940aa04ec086570dace7b2e7b2ccc5f4bc16f05e79bdb7d7",
+    "rule": "file-url",
+    "count": 8,
+    "evidence": ".playwright/package/lib/vite/traceViewer/assets/codeMirrorModule-BEB2e8M3.js in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "7d759d54f0d4ce1beeb34ee62c587985b5042374e8de237b0dcb8cd47aa698cf",
+    "rule": "file-url",
+    "count": 7,
+    "evidence": ".playwright/package/lib/xdg-open in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "7d759d54f0d4ce1beeb34ee62c587985b5042374e8de237b0dcb8cd47aa698cf",
+    "rule": "unc-path",
+    "count": 1,
+    "evidence": ".playwright/package/lib/xdg-open in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "ccd722dea5eca655cf111348ec27a38a376d467407c4cc763d31514550d04d5d",
+    "rule": "file-url",
+    "count": 1,
+    "evidence": ".playwright/package/types/protocol.d.ts in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "72e8f6e3e3527d7e6ee29f2f9182ef1b39a4de6da355a33013c0940efb24d87e",
+    "rule": "drive-path",
+    "count": 1,
+    "evidence": "DocumentFormat.OpenXml.dll in the ppmcp win-x64 zip, from DocumentFormat.OpenXml/3.3.0. The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "5b8c2b9ca1aa70539af0b8054d649bd09fdce4dec812b263ab511b13789c8589",
+    "rule": "drive-path",
+    "count": 1,
+    "evidence": "DocumentFormat.OpenXml.Framework.dll in the ppmcp win-x64 zip, from DocumentFormat.OpenXml.Framework/3.3.0. The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "de5da86ed8bfcb82f370f72285156178d81b78bb364b000f2b170f40d1763507",
+    "rule": "drive-path",
+    "count": 1,
+    "evidence": "Microsoft.Crm.Sdk.Proxy.dll in the ppmcp win-x64 zip, from Microsoft.PowerPlatform.Dataverse.Client/1.2.27. The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "48957a4b19e91a7efa30cdb1a63e2da8c13d959e015f3cb522ee35abb22a971d",
+    "rule": "drive-path",
+    "count": 1,
+    "evidence": "Microsoft.PowerPlatform.Dataverse.Client.dll in the ppmcp win-x64 zip, from Microsoft.PowerPlatform.Dataverse.Client/1.2.27. The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "514d059d86ee2455b23ebac3c179b5a8791f53ab5e10602f8f94f074f179f0fe",
+    "rule": "azure-devops-url",
+    "count": 1,
+    "evidence": "Microsoft.Xrm.Sdk.dll in the ppmcp win-x64 zip, from Microsoft.PowerPlatform.Dataverse.Client/1.2.27. The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "514d059d86ee2455b23ebac3c179b5a8791f53ab5e10602f8f94f074f179f0fe",
+    "rule": "drive-path",
+    "count": 1,
+    "evidence": "Microsoft.Xrm.Sdk.dll in the ppmcp win-x64 zip, from Microsoft.PowerPlatform.Dataverse.Client/1.2.27. The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "fe02a7c70b0669b0e0449bf605d090be868eff0b11556db3156ec3d9834c47c6",
+    "rule": "drive-path",
+    "count": 1,
+    "evidence": "Serilog.Sinks.File.dll in the ppmcp win-x64 zip, from Serilog.Sinks.File/6.0.0. The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  },
+  {
+    "sha256": "4e05d5b47d74c5775f45159989b0f59bfda8f89ebc0afdf2eba1b3e09a9ebb43",
+    "rule": "file-url",
+    "count": 2,
+    "evidence": "System.Configuration.ConfigurationManager.dll in the ppmcp win-x64 zip, from System.Configuration.ConfigurationManager/9.0.3. The vendor's own build path, sample or comment.",
+    "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
+  }
+]

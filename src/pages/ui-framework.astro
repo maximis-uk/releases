@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="UI Framework - Maximis tools">
+  <h1>UI Framework</h1>
+  <p class="lead">Rules for model-driven forms, held in Dataverse tables instead of form script.</p>
+
+  <section id="what">
+    <h2>What it does</h2>
+    <p>A rule is a set of conditions on field values and the states to apply when they match. A state can show or hide a field, section, tab or grid, make a field required or read-only, set a field's value or label, filter a lookup or grid, or show a notification on a field or the form. Rules are applied in priority order when the form opens and whenever a field used in a condition changes.</p>
+  </section>
+
+  <section id="import">
+    <h2>Importing the managed solution</h2>
+    <p>Import the managed solution into the development environment where rules are written, from Solutions, Import solution in Power Apps. It adds the rule tables, the publish action and the rules engine. Test and production environments do not need it.</p>
+    <p>Download: <span class="coming">coming</span>.</p>
+  </section>
+
+  <section id="publishing">
+    <h2>Publishing rules</h2>
+    <ol>
+      <li>Create a UI Rule Package and set the unique name of the solution to publish into. Publishing fails if the package has no solution or the solution does not exist.</li>
+      <li>Add a UI Rule Table to the package for each table whose forms the rules apply to, then add its rules, conditions and states.</li>
+      <li>Select Publish on the package. Only active rule tables with a table name, active rules and active states are published.</li>
+      <li>For each table, the rules are written in ascending priority order to a web resource named <code>{'{prefix}uirules_{table}'}</code>, where the prefix is the solution publisher's.</li>
+      <li>The rules engine is added to the solution and registered on load of every unmanaged Main and Quick Create form for the table. Those forms are added to the solution, and the changes are published.</li>
+      <li>Export the solution and deploy it to other environments as usual. The rule tables and their data stay in development.</li>
+    </ol>
+  </section>
+</Layout>
+
+<style>
+  .lead { font-size: 1.25rem; line-height: 1.5; max-width: 44rem; }
+  section { max-width: 44rem; line-height: 1.6; }
+  h2 { margin-top: 2.5rem; letter-spacing: -.03em; }
+  li { margin-bottom: .5rem; }
+  .coming { color: var(--muted); font-weight: 600; }
+</style>

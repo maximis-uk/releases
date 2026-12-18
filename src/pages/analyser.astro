@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Power Platform Analyser - Maximis tools">
+  <h1>Power Platform Analyser</h1>
+  <p class="lead">Builds a catalogue of a Dataverse or Dynamics 365 implementation from its solutions and source code.</p>
+
+  <section id="cli">
+    <h2>The command line</h2>
+    <p><code>ppanalyser</code> reads unpacked solution exports, plugin C# and JavaScript, and lists tables, columns, forms, views, plugins and their steps, cloud flows, classic workflows, business rules, security roles, apps, and the links between them. Plugin and JavaScript code is analysed for what it reads, writes, queries and calls.</p>
+    <p>Each build is a snapshot held in one SQLite file. Snapshots can be compared, checked against documentation and explored in a browser. A live environment is optional: with one, the catalogue is checked against it and the differences are recorded as issues.</p>
+  </section>
+
+  <section id="hosted">
+    <h2>The hosted service</h2>
+    <p>The analyser publishes snapshots to a hosted service, which holds them for one organisation. The service shows each implementation in a browser and answers questions about it from coding assistants through the ppanalyser skill. After each publish it compares the new snapshot with the previous one, so the overview shows what changed.</p>
+  </section>
+
+  <section id="get-it">
+    <h2>Getting it</h2>
+    <p>Download: <span class="coming">coming</span>.</p>
+    <p>Self-hosting the service: <span class="coming">coming</span>.</p>
+    <p>For a deployment run by Maximis, contact <a href="mailto:hello@maximis.uk">hello@maximis.uk</a>.</p>
+  </section>
+</Layout>
+
+<style>
+  .lead { font-size: 1.25rem; line-height: 1.5; max-width: 44rem; }
+  section { max-width: 44rem; line-height: 1.6; }
+  h2 { margin-top: 2.5rem; letter-spacing: -.03em; }
+  .coming { color: var(--muted); font-weight: 600; }
+</style>
