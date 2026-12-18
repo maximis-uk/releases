@@ -147,6 +147,11 @@ const PASSING = [
   'https://example.org/p/b:' + bs + 'y',
   'http://host/x?p=C' + ':/y',
   'C# 12',
+  'https://example.org/docs(v2)/a:/x',
+  'https://[::1]/a:/x',
+  'https://en.wikipedia.org/wiki/Fjord_(landform)',
+  'https://example.org/a_(b_(c))/d:/x',
+  'https://web.example.org/save(https://example.org/x)',
 ];
 const FAILING = [
   ['fi' + 'le:///C' + ':/x', 'file-url'],
@@ -156,6 +161,12 @@ const FAILING = [
   ['|https://example.org/x|C' + ':' + bs + 'work' + bs + 'x|', 'drive-path'],
   ['[link](https://example.org/x)C' + ':' + bs + 'work' + bs + 'x', 'drive-path'],
   ['https://example.org/a:/x C' + ':' + bs + 'work' + bs + 'x', 'drive-path'],
+  // A parenthesised path ends the URL at the opening parenthesis.
+  ['https://example.org/x(C' + ':' + bs + 'work' + bs + 'x)', 'drive-path'],
+  ['https://example.org/x(d' + ':/work/x)', 'drive-path'],
+  ['https://example.org/x(' + bs + bs + 'files01' + bs + 'exports)', 'unc-path'],
+  ['https://example.org/x(/ho' + 'me/x)', 'home-path'],
+  ['https://example.org/x(a(C' + ':' + bs + 'work' + bs + 'x))', 'drive-path'],
 ];
 
 test('URL-like and ordinary text passes', () => {
@@ -185,7 +196,7 @@ test('binary content is read by printable runs, with the stricter binary pattern
   const sample = SAMPLES['drive-backslash'][0];
   const ascii = Buffer.concat([Buffer.from([0, 1, 2, 0]), Buffer.from(`  ${sample} `), Buffer.from([0, 0, 0])]);
   const utf16 = Buffer.concat([Buffer.from([0, 0, 1, 0]), Buffer.from(`  ${sample} `, 'utf16le'), Buffer.from([0, 0, 0])]);
-  const noise = Buffer.concat([Buffer.from([0, 1, 2, 0]), Buffer.from('abcd Z' + ':/q'), Buffer.from([0, 0, 0])]);
+  const noise = Buffer.concat([Buffer.from([0, 1, 2, 0]), Buffer.from('abcd Z' + ':/q%'), Buffer.from([0, 0, 0])]);
   const r = scanOne((d) => {
     fs.writeFileSync(path.join(d, 'ascii.bin'), ascii);
     fs.writeFileSync(path.join(d, 'utf16.bin'), utf16);
@@ -195,6 +206,84 @@ test('binary content is read by printable runs, with the stricter binary pattern
   assert.match(r.out, /^ascii\.bin:\d+: drive-path$/m);
   assert.match(r.out, /^utf16\.bin:\d+: drive-path$/m);
   assert.doesNotMatch(r.out, /noise\.bin/);
+  assertNoValues(r);
+});
+
+const runOf = (bytes) => Buffer.concat([Buffer.from([0x4d, 0x5a, 0x90, 0, 3, 0, 0, 0]), bytes, Buffer.from([0, 0, 0x1f, 0xba])]);
+
+for (const [name, value, rule] of [
+  ['a drive path with a one-character segment ending the run', 'C' + ':' + bs + 'x', 'drive-path'],
+  ['a UNC path whose share starts with an underscore', bs + bs + 'build' + bs + '_private', 'unc-path'],
+  ['a UNC path whose share starts with a dollar sign', bs + bs + 'build' + bs + '$share', 'unc-path'],
+  ['a UNC path whose share starts with a dot', bs + bs + 'build' + bs + '.cache', 'unc-path'],
+]) {
+  test(`${name} in a binary fails`, () => {
+    for (const encoding of ['latin1', 'utf16le']) {
+      const r = scanOne((d) => fs.writeFileSync(path.join(d, 'v.bin'), runOf(Buffer.concat([Buffer.from([0, 1]), Buffer.from(value, encoding), Buffer.from([0, 0])]))));
+      assert.equal(r.code, 1, encoding);
+      assert.match(r.out, new RegExp(`^v\\.bin:\\d+: ${rule}$`, 'm'));
+      assert.ok(!r.all.includes(value));
+    }
+  });
+}
+
+test('a drive path after a printable length prefix in a binary fails', () => {
+  const value = 'C' + ':' + bs + 'work' + bs + 'repo' + bs + 'src' + bs + 'a.cs';
+  const r = scanOne((d) => fs.writeFileSync(path.join(d, 'v.bin'), runOf(Buffer.concat([Buffer.from([0, 1, 0]), Buffer.from('M' + value), Buffer.from([0, 0])]))));
+  assert.equal(r.code, 1);
+  assert.match(r.out, /^v\.bin:\d+: drive-path$/m);
+  assert.ok(!r.all.includes(value));
+});
+
+test('a nested entry name after a URL-like archive name is hidden', () => {
+  const value = SAMPLES['drive-backslash'][0];
+  const inner = makeZip([{ name: value, data: 'clean\n' }]);
+  const r = scanOne((d) => fs.writeFileSync(path.join(d, 'outer.zip'), makeZip([{ name: 'https://example.org/repo.zip', data: inner }])));
+  assert.equal(r.code, 1);
+  assert.match(r.out, /^item-\d+:0: drive-path$/m);
+  assertNoValues(r);
+});
+
+for (const [rule, value] of [
+  ['unc-path', '\\' + '\\build\\!private'],
+  ['home-path', '/ho' + 'me/!private'],
+]) {
+  test(`a nested ${rule} entry whose name holds an exclamation mark is hidden`, () => {
+    const inner = makeZip([{ name: value, data: 'clean\n' }]);
+    const r = scanOne((d) => fs.writeFileSync(path.join(d, 'outer.zip'), makeZip([{ name: 'https://example.org/repo.zip', data: inner }])));
+    assert.equal(r.code, 1);
+    assert.match(r.out, new RegExp(`^item-\\d+:0: ${rule}$`, 'm'));
+    assert.doesNotMatch(r.all, /private/);
+  });
+}
+
+for (const [rule, value] of [
+  ['unc-path', '\\' + '\\build\\!private'],
+  ['home-path', '/ho' + 'me/!private'],
+]) {
+  test(`a child finding under one entry name holding a URL and a ${rule} is hidden`, () => {
+    const inner = makeZip([{ name: 'child.txt', data: SAMPLES['drive-backslash'][0] + '\n' }]);
+    const r = scanOne((d) => fs.writeFileSync(path.join(d, 'outer.zip'), makeZip([{ name: 'https://example.org/repo.zip!' + value, data: inner }])));
+    assert.equal(r.code, 1);
+    assert.match(r.out, /^item-\d+:1: drive-path$/m);
+    assert.doesNotMatch(r.all, /private/);
+    assertNoValues(r);
+  });
+}
+
+test('every entry inside an archive whose own name holds a path is hidden', () => {
+  const inner = makeZip([{ name: 'readme.txt', data: 'clean\n' }]);
+  const outerName = '\\' + '\\build\\!private/inner.zip';
+  const r = scanOne((d) => fs.writeFileSync(path.join(d, 'outer.zip'), makeZip([{ name: outerName, data: inner }])));
+  assert.equal(r.code, 1);
+  assert.doesNotMatch(r.all, /private|readme/);
+});
+
+test('each part of an entry name split at an exclamation mark is checked', () => {
+  const value = SAMPLES['drive-backslash'][0];
+  const r = scanOne((d) => fs.writeFileSync(path.join(d, 'p.zip'), makeZip([{ name: 'https://example.org/x!' + value, data: 'clean\n' }])));
+  assert.equal(r.code, 1);
+  assert.match(r.out, /^item-\d+:0: drive-path$/m);
   assertNoValues(r);
 });
 

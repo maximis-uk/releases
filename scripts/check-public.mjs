@@ -12,8 +12,11 @@
 // archive-unreadable and archive-too-deep problems. The three path rules run over a copy of the
 // text in which every http or https URL is masked with spaces.
 //
-// Output: "<display>:<line>: <rule>" per finding, then a summary line. A display that itself
-// matches a rule is replaced by "item-<n>". No stream carries a matched value.
+// Output: "<display>:<line>: <rule>" per finding, then a summary line. Names and displays are
+// checked whole and in each part split at "!". Each original name in an entry's chain, from the
+// top-level file down, is also checked whole, since a name may itself hold a "!". For the display
+// only, each is checked with URLs masked and again unmasked. A display that matches a rule in any
+// of these checks is replaced by "item-<n>". No stream carries a matched value.
 // Exit codes: 0 clean, 1 findings, 2 usage error or a scan that could not complete.
 //
 // Every literal that would itself be a finding is assembled below, so this file passes its own scan.
@@ -37,12 +40,20 @@ const BS2 = BS + BS;
 
 const urlStop = '\\s"\'<>`|()\\[\\]{}';
 const urlChar = `[^${urlStop}]`;
-const urlParen = `\\((?:${urlChar}|\\(${urlChar}*\\))*\\)`;
+// Parentheses stay inside a URL only around URL characters that start no path: a drive, :\, a UNC
+// pair of backslashes or a home folder ends the URL at the opening parenthesis instead.
+const parenStop = `(?<![A-Za-z0-9_])[A-Za-z]:[/${BS2}]|:${BS2}|${BS.repeat(4)}|/(?:ho` + 'me|Us' + 'ers)/';
+const parenChar = `(?:(?!${parenStop})${urlChar})`;
+const urlParen = `\\((?:${parenChar}|\\(${parenChar}*\\))*\\)`;
 const ipv6Host = '\\[[0-9A-Fa-f:.]+(?:%[A-Za-z0-9._~-]+)?\\]';
 const URL_MASK = new RegExp(`https?://(?:${ipv6Host})?(?:${urlChar}|${urlParen})*`, 'gi');
 
 const msHosts = 'www|marketplace|code|app|go|docs|devblogs|download|my|aka|learn|social|developercommunity|azure';
 const pathSegment = `[^\\s/${BS2}"'<>|{}()\\[\\]\`]`;
+// In a string run pulled from a binary, a .NET custom-attribute or .resources string carries a
+// one-byte length prefix. When that byte is a letter or digit it joins the run, so one such
+// character at the start of a run also counts as a boundary there.
+const runLead = '(?<=^[A-Za-z0-9])';
 
 const RULES = [
   { id: 'azure-devops-url', masked: false, re: new RegExp('dev' + '\\.azure' + '\\.com', 'gi') },
@@ -57,7 +68,7 @@ const RULES = [
     masked: true,
     re: new RegExp(`(?<![A-Za-z0-9_])[A-Za-z]:[/${BS2}]`, 'g'),
     binaryRe: new RegExp(
-      '(?<=^|[\\s"\'=;:,(\\[{<|*>])[A-Za-z]:[/' + BS2 + '](?:[A-Za-z0-9_.$~ ()-]+?(?=[/' + BS2 + ' \\t"\':])|[A-Za-z0-9_.$~ ()-]{2,}$)',
+      '(?<=^|^[A-Za-z0-9]|[\\s"\'=;:,(\\[{<|*>])[A-Za-z]:[/' + BS2 + '](?:[A-Za-z0-9_.$~ ()-]+?(?=[/' + BS2 + ' \\t"\':])|[A-Za-z0-9_.$~ ()-]+$)',
       'gm',
     ),
   },
@@ -65,23 +76,25 @@ const RULES = [
     id: 'unc-path',
     masked: true,
     re: new RegExp('(?<![A-Za-z0-9_])' + BS.repeat(4) + '[A-Za-z0-9][A-Za-z0-9._-]*' + BS2 + pathSegment, 'g'),
-    binaryRe: new RegExp('(?<![A-Za-z0-9_])' + BS.repeat(4) + '[A-Za-z0-9][A-Za-z0-9._-]+' + BS2 + '[A-Za-z0-9]', 'g'),
+    // The share may start with a letter, digit, underscore, dollar sign or dot.
+    binaryRe: new RegExp('(?:(?<![A-Za-z0-9_])|' + runLead + ')' + BS.repeat(4) + '[A-Za-z0-9][A-Za-z0-9._-]+' + BS2 + '[A-Za-z0-9_$.]', 'gm'),
   },
   {
     id: 'home-path',
     masked: true,
     re: new RegExp('(?<![A-Za-z0-9_./:])/(?:ho' + 'me|Us' + 'ers)/' + pathSegment, 'g'),
+    binaryRe: new RegExp('(?:(?<![A-Za-z0-9_./:])|' + runLead + ')/(?:ho' + 'me|Us' + 'ers)/' + pathSegment, 'gm'),
   },
 ];
 const RULE_IDS = [...RULES.map((r) => r.id), 'estate-name', 'archive-unreadable', 'archive-too-deep'];
 
 // Rule indexes and character indexes of every match, in rule order.
-function findAll(value, binary) {
+function findAll(value, binary, unmasked = false) {
   const hits = [];
   let masked = null;
   RULES.forEach((rule, r) => {
     let subject = value;
-    if (rule.masked) {
+    if (rule.masked && !unmasked) {
       masked ??= value.replace(URL_MASK, (m) => ' '.repeat(m.length));
       subject = masked;
     }
@@ -92,6 +105,14 @@ function findAll(value, binary) {
 }
 
 const isClean = (value) => findAll(value, false).length === 0;
+
+// Whether a name may be printed: clean with the URL mask and without it, so a path inside a
+// URL-like archive name still hides the display. Hiding too much only costs a readable label.
+const isPrintable = (value) => isClean(value) && findAll(value, false, true).length === 0;
+
+// A name, then each part of it between exclamation marks (the archive separator), each on its own,
+// so a URL in one archive name cannot mask a path in the next.
+const nameParts = (value) => [value, ...value.split('!').filter(Boolean)];
 
 // --- Arguments -----------------------------------------------------------------------------------
 const paths = [];
@@ -328,10 +349,11 @@ function readZip(b) {
 // --- Items -----------------------------------------------------------------------------------------
 const items = [];
 
-function newItem(display, name, bytes) {
+function newItem(display, name, bytes, parents = []) {
   return {
     display,
     name,
+    chain: [...parents, name],
     bytes,
     sha256: bytes ? hash(bytes) : null,
     isArchive: false,
@@ -341,8 +363,8 @@ function newItem(display, name, bytes) {
   };
 }
 
-function addContentItem(display, name, bytes, depth) {
-  const item = newItem(display, name, bytes);
+function addContentItem(display, name, bytes, depth, parents = []) {
+  const item = newItem(display, name, bytes, parents);
   items.push(item);
   if (!isZip(bytes)) return;
   item.isArchive = true;
@@ -360,8 +382,8 @@ function addContentItem(display, name, bytes, depth) {
   item.archiveText = zip.comments.join('\n');
   for (const entry of zip.entries) {
     const childDisplay = `${display}!${entry.name}`;
-    if (entry.data === null) items.push(newItem(childDisplay, entry.name, null));
-    else addContentItem(childDisplay, entry.name, entry.data, depth + 1);
+    if (entry.data === null) items.push(newItem(childDisplay, entry.name, null, item.chain));
+    else addContentItem(childDisplay, entry.name, entry.data, depth + 1, item.chain);
   }
 }
 
@@ -410,10 +432,11 @@ let exceptedCount = 0;
 const out = [];
 try {
   items.forEach((item, i) => {
-    if (!isClean(item.display)) item.shown = `item-${i + 1}`;
+    // Each original name in the chain is checked whole as well, because a name can itself hold a "!".
+    if (![...nameParts(item.display), ...item.chain].every(isPrintable)) item.shown = `item-${i + 1}`;
   });
   for (const item of items) {
-    const unique = [...new Set(findAll(item.name, false).map((m) => m.rule))];
+    const unique = [...new Set(nameParts(item.name).flatMap((part) => findAll(part, false).map((m) => m.rule)))];
     for (const rule of unique) {
       out.push(`${item.shown}:0: ${rule}`);
       findingCount++;
