@@ -33,7 +33,14 @@ test('test, build, collection and scan must succeed before upload and deployment
     assert.match(nextLines, /^\r?\n\s+env:\r?\n\s+GITHUB_TOKEN: \$\{\{ secrets\.GITHUB_TOKEN \}\}/);
   }
   assert.match(workflow, /uses: actions\/upload-pages-artifact@[^\r\n]+\r?\n\s+with:\r?\n\s+path: dist\s*$/m);
-  assert.doesNotMatch(workflow, /continue-on-error:|\bif:/);
+  assert.doesNotMatch(workflow, /continue-on-error:/);
+  assert.deepEqual([...workflow.matchAll(/^\s+if: (.+)$/gm)].map(match => match[1].trim()),
+    ["github.event_name == 'release'", "github.event_name != 'release'"]);
+});
+
+test('a published release redeploys from main rather than from its tag', () => {
+  assert.match(workflow, /redeploy-on-main:\r?\n\s+if: github\.event_name == 'release'\r?\n\s+runs-on: ubuntu-latest\r?\n\s+permissions:\r?\n\s+actions: write\r?\n\s+steps:\r?\n\s+- run: gh workflow run pages\.yml --repo "\$GITHUB_REPOSITORY" --ref main\r?\n\s+env:\r?\n\s+GH_TOKEN: \$\{\{ github\.token \}\}/);
+  assert.match(workflow, /^  deploy:\r?\n    if: github\.event_name != 'release'\r?\n/m);
 });
 
 test('every action uses a full commit SHA', () => {

@@ -17,7 +17,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Pages serves only what is deployed from main: a run on a release tag reports success
+  # and changes nothing. A published release starts the deployment again on main.
+  redeploy-on-main:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   deploy:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
