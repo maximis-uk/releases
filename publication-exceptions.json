@@ -2,8 +2,8 @@
   {
     "sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
     "rule": "drive-path",
-    "count": 8,
-    "evidence": ".playwright/node/win32_x64/node.exe in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment.",
+    "count": 21,
+    "evidence": ".playwright/node/win32_x64/node.exe in the ppmcp win-x64 zip, from Microsoft.Playwright/1.64.1 (driver). The vendor's own build path, sample or comment. Recounted at 21 on 2026-12-19, when the scanner began reading short paths in binaries: Node's build folder, OpenSSL's default certificate folder, two code comments and binary bytes that read as a drive letter.",
     "approvedBy": "Glen Wells, 2026-12-18 (brief 1d8ba0d, 6.1 evidence)"
   },
   {
