@@ -6,6 +6,24 @@ import Layout from '../layouts/Layout.astro';
   <h1>Skills</h1>
   <p class="lead">Two skills for coding assistants working on Dataverse and Dynamics 365. Both are <span class="coming">coming</span>.</p>
 
+  <section id="install">
+    <h2>Install from the marketplace</h2>
+    <p>Maximis skills are published to the <a href="https://github.com/maximis-uk/skills">maximis-uk/skills</a> marketplace on GitHub. Add the marketplace once, then install each skill by name. The commands below install <code>maximis-hello</code>, a sample skill that replies with one fixed line so you can see the install worked. For another skill, put its name in place of <code>maximis-hello</code>.</p>
+    <h3>Claude Code</h3>
+    <pre><code>claude plugin marketplace add maximis-uk/skills
+claude plugin install maximis-hello@maximis-uk-skills</code></pre>
+    <h3>GitHub Copilot CLI</h3>
+    <pre><code>copilot plugin marketplace add maximis-uk/skills
+copilot plugin install maximis-hello@maximis-uk-skills</code></pre>
+    <h3>Codex</h3>
+    <pre><code>codex plugin marketplace add maximis-uk/skills
+codex plugin add maximis-hello@maximis-uk-skills</code></pre>
+    <h3>OpenCode</h3>
+    <p>OpenCode has no marketplace. The GitHub CLI installs the skill into it.</p>
+    <pre><code>gh skill install maximis-uk/skills maximis-hello --agent opencode</code></pre>
+    <p>Then ask the assistant to run maximis-hello. It replies: <q>Maximis marketplace sample: installed and working. Greeting code MXH-7Q4.</q></p>
+  </section>
+
   <section id="powerplatform">
     <h2>powerplatform</h2>
     <p>For work on Dataverse, model-driven and canvas apps, cloud flows, Power Pages, solutions, plugins, security and environments.</p>
@@ -29,4 +47,5 @@ import Layout from '../layouts/Layout.astro';
   section { max-width: 44rem; line-height: 1.6; }
   h2 { margin-top: 2.5rem; letter-spacing: -.03em; }
   .coming { color: var(--muted); font-weight: 600; }
+  pre { overflow-x: auto; padding: .75rem 1rem; border: 1px solid var(--rule); background: #fff; line-height: 1.5; }
 </style>

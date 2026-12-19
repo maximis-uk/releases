@@ -80,7 +80,16 @@ test('pages state the required facts, every page has the footer, and none has a 
   assert.equal(analyser('main a.download').length, 0);
 
   const skills = page('skills/index.html');
-  assert.equal(skills('main h2').map((_, el) => skills(el).text()).get().join(','), 'powerplatform,ppanalyser');
+  assert.equal(skills('main h2').map((_, el) => skills(el).text()).get().join(','), 'Install from the marketplace,powerplatform,ppanalyser');
+  // The install commands are the ones skill-manager's publisher prints, one block per agent.
+  const blocks = skills('#install pre code').map((_, el) => skills(el).text()).get();
+  assert.deepEqual(blocks, [
+    'claude plugin marketplace add maximis-uk/skills\nclaude plugin install maximis-hello@maximis-uk-skills',
+    'copilot plugin marketplace add maximis-uk/skills\ncopilot plugin install maximis-hello@maximis-uk-skills',
+    'codex plugin marketplace add maximis-uk/skills\ncodex plugin add maximis-hello@maximis-uk-skills',
+    'gh skill install maximis-uk/skills maximis-hello --agent opencode',
+  ]);
+  assert.equal(skills('#install h3').map((_, el) => skills(el).text()).get().join(','), 'Claude Code,GitHub Copilot CLI,Codex,OpenCode');
   const pp = text(skills, '#powerplatform');
   assert.match(pp, /layer over Microsoft's Power Platform skills/);
   assert.equal(skills('#powerplatform a[href="https://github.com/microsoft/power-platform-skills"]').length, 1);
