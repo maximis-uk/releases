@@ -7,6 +7,7 @@ import { build } from 'astro';
 import { load, type CheerioAPI } from 'cheerio';
 
 const fixture = resolve('tests/fixtures/releases-page.json');
+const inventory = resolve('tests/fixtures/inventory.json');
 
 test('pages state the required facts, every page has the footer, and none has a form, sign-in or analytics', async t => {
   const scratch = await mkdtemp(join(tmpdir(), 'tools-site-pages-'));
@@ -14,6 +15,8 @@ test('pages state the required facts, every page has the footer, and none has a 
   const previous = { ...process.env };
   process.env.ASTRO_TELEMETRY_DISABLED = '1';
   process.env.RELEASES_FIXTURE = fixture;
+  process.env.INVENTORY_FIXTURE = inventory;
+  process.env.PUBLIC_GATE_URL = 'https://gate.example.test';
   t.after(() => { process.env = previous; });
   const network = t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected network request'));
   const outDir = join(scratch, 'dist');
@@ -59,9 +62,9 @@ test('pages state the required facts, every page has the footer, and none has a 
   assert.match(intro, /analyser builds a catalogue/);
   assert.match(intro, /skills let a coding assistant .* answer questions from that catalogue/);
   assert.match(intro, /UI Framework controls model-driven forms/);
-  assert.deepEqual(home('[data-product]').map((_, el) => home(el).attr('data-product')).get(),
+  assert.deepEqual(home('article[data-product]').map((_, el) => home(el).attr('data-product')).get(),
     ['/analyser/', '/skills/', '/ui-framework/']);
-  assert.equal(home('[data-product]').filter((_, el) => /mcp/i.test(home(el).text() + home(el).attr('data-product'))).length, 0);
+  assert.equal(home('article[data-product]').filter((_, el) => /mcp/i.test(home(el).text() + home(el).attr('data-product'))).length, 0);
   for (const href of ['/analyser/', '/skills/', '/ui-framework/']) {
     assert.equal(home(`[data-product="${href}"] h2 a[href="${href}"]`).length, 1, `Home links to ${href}`);
   }

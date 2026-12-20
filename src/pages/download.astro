@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { downloadNames } from '../data/downloads';
+---
+
+<Layout title="Download - Maximis tools">
+  <h1>Download</h1>
+  <section data-download-page data-names={JSON.stringify(downloadNames)}>
+    <p class="lead" data-part="no-code" hidden>
+      Downloads are by invitation. Enter the code from your invitation to see what it includes.
+    </p>
+    <p data-part="no-code-action" hidden>
+      <button type="button" class="secondary" data-download>Enter your code</button>
+    </p>
+    <p class="lead" data-part="code" hidden>Your code is <code data-part="code-value"></code>.</p>
+    <p class="message" data-part="message" aria-live="polite"></p>
+    <ul data-part="products"></ul>
+    <noscript><p>This page needs JavaScript to check your code.</p></noscript>
+  </section>
+</Layout>
+
+<style>
+  .lead { max-width: 44rem; font-size: 1.15rem; line-height: 1.55; }
+  code { font: 1.1em ui-monospace, Consolas, monospace; letter-spacing: .06em; }
+  .message { color: var(--muted); line-height: 1.55; }
+  .secondary {
+    padding: .8rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .secondary:hover { border-color: var(--ink); color: var(--ink); }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  ul:empty { border: 0; }
+  ul :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.25rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  ul :global(strong) { display: block; font-size: clamp(1.2rem, 2.6vw, 1.5rem); letter-spacing: -.03em; }
+  ul :global(.meta) { color: var(--muted); }
+  ul :global(.download) {
+    padding: .8rem 1.1rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  ul :global(.download:hover) { background: var(--ink); }
+  ul :global(.download:disabled) { background: var(--muted); cursor: progress; }
+  ul :global(.refusal) { flex-basis: 100%; margin: 0; color: #9a3412; }
+  ul :global(.refusal:empty) { display: none; }
+</style>

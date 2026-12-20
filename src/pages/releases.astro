@@ -1,32 +1,67 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { isDownloadable, loadInventory, productOfTag } from '../lib/inventory';
+import { downloadName } from '../data/downloads';
 import { loadReleases } from '../lib/releases';
 
 const releases = (await loadReleases())
   .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-const versionOf = (tag: string) => tag.replace(/^.*?-v(?=\d)/, '');
+const inventory = await loadInventory();
 ---
 
 <Layout title="Releases - Maximis tools">
   <h1>Releases</h1>
   {releases.length === 0 && <p>No releases yet.</p>}
-  {releases.map(release => (
-    <article data-release={release.tag}>
-      <h2>{release.name}</h2>
-      <p class="meta">
-        Version <span data-version={versionOf(release.tag)}>{versionOf(release.tag)}</span>
-        {' · '}
-        <time datetime={release.publishedAt}>{release.publishedAt.slice(0, 10)}</time>
-        {' · '}
-        <a class="release-link" href={release.htmlUrl}>GitHub release</a>
-      </p>
-      <div class="notes" set:html={release.bodyHtml} />
-    </article>
-  ))}
+  {releases.map(release => {
+    const parsed = productOfTag(release.tag);
+    const version = parsed?.version ?? release.tag;
+    return (
+      <article data-release={release.tag}>
+        <h2>{release.name}</h2>
+        <p class="meta">
+          Version <span data-version={version}>{version}</span>
+          {' · '}
+          <time datetime={release.publishedAt}>{release.publishedAt.slice(0, 10)}</time>
+          {' · '}
+          <a class="release-link" href={release.htmlUrl}>GitHub release</a>
+        </p>
+        <div class="notes" set:html={release.bodyHtml} />
+        {parsed && isDownloadable(parsed.product, parsed.version, inventory) && (
+          <button
+            type="button"
+            class="download"
+            data-download
+            data-product={parsed.product}
+            data-version={version}
+            aria-label={`Download ${version} of ${downloadName(parsed.product)}`}
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M9 1v11m-5-5 5 5 5-5M2 16h14" />
+            </svg>
+            Download {version}
+          </button>
+        )}
+      </article>
+    );
+  })}
 </Layout>
 
 <style>
   article { padding: 1.25rem 0; border-top: 1px solid #0001; }
   h2 { margin: 0 0 .25rem; }
   .meta { margin: 0 0 .75rem; opacity: .75; }
+  .download {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .8rem 1.1rem;
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .download:hover { background: var(--ink); }
 </style>

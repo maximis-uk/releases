@@ -2,9 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { products } from '../data/products';
-import { loadReleases } from '../lib/releases';
 
-const releases = await loadReleases();
 const pages = import.meta.glob('./*.astro');
 ---
 
@@ -26,7 +24,6 @@ const pages = import.meta.glob('./*.astro');
   {products.map(product => (
     <ProductCard
       product={product}
-      releases={releases}
       hasPage={`.${product.page.slice(0, -1)}.astro` in pages}
     />
   ))}

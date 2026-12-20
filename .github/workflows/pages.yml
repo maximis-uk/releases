@@ -48,6 +48,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLIC_GATE_URL: ${{ vars.GATE_URL }}
       - run: node scripts/collect-release-assets.mjs --out "$RUNNER_TEMP/release-scan"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

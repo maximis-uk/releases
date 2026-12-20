@@ -1,18 +1,14 @@
 ---
 import type { Product } from '../data/products';
-import { assetUrl, latestFor, type Release } from '../lib/releases';
+import { latestDownload, loadInventory } from '../lib/inventory';
 
 interface Props {
   product: Product;
-  releases: Release[];
   hasPage: boolean;
 }
 
-const { product, releases, hasPage } = Astro.props;
-const prefix = product.prefix ?? '';
-const release = await latestFor(prefix, releases);
-const url = release && assetUrl(release);
-const version = release?.tag.slice(prefix.length);
+const { product, hasPage } = Astro.props;
+const latest = latestDownload(product.download, await loadInventory());
 ---
 
 <article data-product={product.page}>
@@ -20,13 +16,20 @@ const version = release?.tag.slice(prefix.length);
     <h2>{hasPage ? <a href={product.page}>{product.name}</a> : product.name}</h2>
     <p>{product.summary}</p>
   </div>
-  {release && url ? (
-    <a class="download" href={url} aria-label={`Download ${version} of ${product.name}`}>
+  {latest ? (
+    <button
+      type="button"
+      class="download"
+      data-download
+      data-product={latest.product}
+      data-version={latest.version}
+      aria-label={`Download ${latest.version} of ${product.name}`}
+    >
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
         <path d="M9 1v11m-5-5 5 5 5-5M2 16h14" />
       </svg>
-      Download {version}
-    </a>
+      Download {latest.version}
+    </button>
   ) : <span class="coming">coming</span>}
 </article>
 
@@ -49,9 +52,11 @@ const version = release?.tag.slice(prefix.length);
     padding: .8rem 1.1rem;
     background: var(--accent);
     color: white;
+    border: 0;
     border-radius: 4px;
+    font: inherit;
     font-weight: 600;
-    text-decoration: none;
+    cursor: pointer;
     overflow-wrap: anywhere;
   }
   .download:hover { background: var(--ink); }

@@ -1,0 +1,60 @@
+---
+// One per page, from Layout. Any element with data-download opens it; see src/scripts/download.ts.
+const gate = (import.meta.env.PUBLIC_GATE_URL ?? '').replace(/\/+$/, '');
+---
+
+<dialog data-code-box data-gate={gate} aria-labelledby="code-box-title" aria-describedby="code-box-text">
+  <h2 id="code-box-title">Enter your code</h2>
+  <p id="code-box-text">Downloads are by invitation. Enter the code from your invitation.</p>
+  <label for="code-box-code">Code</label>
+  <input id="code-box-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" />
+  <p class="message" data-code-message aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" class="primary" data-code-submit>Download</button>
+    <button type="button" class="secondary" data-code-cancel>Cancel</button>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/download.ts';
+</script>
+
+<style>
+  dialog {
+    width: min(90vw, 26rem);
+    padding: clamp(1.4rem, 4vw, 2rem);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: #fafaf5;
+    color: var(--ink);
+  }
+  dialog::backdrop { background: rgb(16 47 56 / .55); }
+  h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.035em; }
+  p { line-height: 1.55; color: var(--muted); }
+  label { display: block; font-weight: 600; margin-bottom: .4rem; }
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .7rem .8rem;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    font: 1.15rem/1.2 ui-monospace, Consolas, monospace;
+    letter-spacing: .08em;
+    color: var(--ink);
+    background: white;
+  }
+  .message { min-height: 1.55em; margin: .6rem 0; color: #9a3412; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  button {
+    padding: .8rem 1.1rem;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .primary { border: 0; background: var(--accent); color: white; }
+  .primary:hover { background: var(--ink); }
+  .primary:disabled { background: var(--muted); cursor: progress; }
+  .secondary { border: 1px solid var(--rule); background: transparent; color: var(--ink); }
+  .secondary:hover { border-color: var(--ink); }
+</style>

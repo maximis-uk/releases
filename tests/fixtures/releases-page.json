@@ -30,6 +30,16 @@
     ]
   },
   {
+    "tag_name": "tools-v2-v1.0.0",
+    "name": "Tools v2 1.0.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-08T12:00:00Z",
+    "html_url": "https://example.org/releases/tag/tools-v2-v1.0.0",
+    "body_html": "<p>Tools notes</p>",
+    "assets": []
+  },
+  {
     "tag_name": "ppmcp-v0.3.2",
     "name": "ppmcp-0.3.2",
     "draft": false,

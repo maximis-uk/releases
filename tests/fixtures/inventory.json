@@ -1,0 +1,39 @@
+{
+  "products": [
+    {
+      "product": "ppmcp",
+      "version": "0.3.4",
+      "released": "2026-12-10",
+      "blob": "ppmcp/0.3.4/ppmcp-0.3.4-win-x64.zip",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "product": "ppmcp",
+      "version": "0.3.2",
+      "released": "2026-11-20",
+      "blob": "ppmcp/0.3.2/ppmcp-0.3.2-win-x64.zip",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "product": "ppanalyser",
+      "version": "1.10.0",
+      "released": "2026-12-05",
+      "blob": "ppanalyser/1.10.0/ppanalyser-1.10.0-win-x64.zip",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "product": "tools-v2",
+      "version": "1.0.0",
+      "released": "2026-12-08",
+      "blob": "tools-v2/1.0.0/tools-v2-1.0.0-win-x64.zip",
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+      "product": "ppanalyser",
+      "version": "1.9.0",
+      "released": "2026-11-15",
+      "blob": "ppanalyser/1.9.0/ppanalyser-1.9.0-win-x64.zip",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ]
+}

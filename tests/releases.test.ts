@@ -73,13 +73,26 @@ test('latestFor uses semantic version order and assetUrl takes the first zip', a
   assert.equal(await latestFor('unknown-v'), undefined);
 });
 
-test('the static Home cards track only their own published downloads', async t => {
+test('the static Home cards track only their own inventory downloads', async t => {
   const scratch = await mkdtemp(join(tmpdir(), 'tools-site-'));
   t.after(() => rm(scratch, { recursive: true, force: true }));
   useEnv(t, 'ASTRO_TELEMETRY_DISABLED', '1');
   useEnv(t, 'RELEASES_FIXTURE', fixture);
+  useEnv(t, 'PUBLIC_GATE_URL', 'https://gate.example.test');
+  useEnv(t, 'INVENTORY_FIXTURE');
   const network = t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected network request'));
   const outDir = join(scratch, 'dist');
+  const base = JSON.parse(await readFile(resolve('tests/fixtures/inventory.json'), 'utf8')).products;
+  const row = (product: string, version: string, released: string) => ({
+    product, version, released, blob: `${product}/${version}/${product}-${version}-win-x64.zip`, sha256: 'e'.repeat(64),
+  });
+  const quartz = [row('quartz', '2.0.0', '2026-11-01'), row('quartz', '2.1.0', '2026-12-06')];
+
+  async function useInventory(name: string, products: object[]) {
+    const file = join(scratch, `${name}.json`);
+    await writeFile(file, JSON.stringify({ products }));
+    process.env.INVENTORY_FIXTURE = file;
+  }
 
   async function render(withQuartz: boolean) {
     await build({
@@ -91,7 +104,7 @@ test('the static Home cards track only their own published downloads', async t =
           transform(code, id) {
             if (id.endsWith('/src/data/products.ts')) {
               return code + `
-                products.push({ page: '/quartz/', name: 'Quartz', summary: 'Test product', prefix: 'quartz-v' });
+                products.push({ page: '/quartz/', name: 'Quartz', summary: 'Test product', prefix: 'quartz-v', download: 'quartz' });
               `;
             }
           },
@@ -100,60 +113,58 @@ test('the static Home cards track only their own published downloads', async t =
     });
     for (const file of await readdir(outDir, { recursive: true })) {
       if (file.endsWith('.html')) {
-        assert.ok(!(await readFile(join(outDir, file), 'utf8')).includes('/releases/latest'), file);
+        const html = await readFile(join(outDir, file), 'utf8');
+        assert.ok(!html.includes('/releases/latest'), file);
+        assert.doesNotMatch(html, /href="[^"]*\.zip"/, file);
       }
     }
     return load(await readFile(join(outDir, 'index.html'), 'utf8'));
   }
 
+  await useInventory('base', [...base, ...quartz]);
   const home = await render(false);
-  assert.deepEqual(home('[data-product]').map((_, el) => home(el).attr('data-product')).get(),
+  assert.deepEqual(home('article[data-product]').map((_, el) => home(el).attr('data-product')).get(),
     ['/analyser/', '/skills/', '/ui-framework/']);
   for (const page of ['/skills/', '/ui-framework/']) {
-    const card = home(`[data-product="${page}"]`);
+    const card = home(`article[data-product="${page}"]`);
     assert.match(card.text(), /coming/i);
-    assert.equal(card.find('a.download').length, 0);
+    assert.equal(card.find('[data-download]').length, 0);
   }
 
   const both = await render(true);
   const expected = [
-    ['/analyser/', '1.10.0', 'https://example.org/download/ppanalyser-v1.10.0/ppanalyser-1.10.0.zip'],
-    ['/quartz/', '2.1.0', 'https://example.org/download/quartz-v2.1.0/quartz-2.1.0.zip'],
+    ['/analyser/', 'ppanalyser', '1.10.0'],
+    ['/quartz/', 'quartz', '2.1.0'],
   ];
-  for (const [page, version, url] of expected) {
-    const link = both(`[data-product="${page}"] a.download`);
-    assert.equal(link.length, 1);
-    assert.equal(link.attr('href'), url);
-    assert.ok(link.text().includes(version));
+  for (const [page, product, version] of expected) {
+    const button = both(`article[data-product="${page}"] [data-download]`);
+    assert.equal(button.length, 1);
+    assert.equal(button.attr('data-product'), product);
+    assert.equal(button.attr('data-version'), version);
+    assert.equal(button.attr('href'), undefined);
+    assert.ok(button.text().includes(version));
   }
-  assert.equal(home('[data-product="/analyser/"] a.download').attr('href'), expected[0][2]);
+  assert.equal(home('article[data-product="/analyser/"]').html(), both('article[data-product="/analyser/"]').html());
 
-  const changed = join(scratch, 'changed.json');
-  process.env.RELEASES_FIXTURE = changed;
-  const extra = {
-    ...rows[0],
-    tag_name: 'other-v99.0.0',
-    published_at: '2026-12-07T12:00:00Z',
-    assets: [{ name: 'other.zip', browser_download_url: 'https://example.org/download/other.zip' }],
-  };
-  await writeFile(changed, JSON.stringify([extra, ...rows]));
-  const other = await render(true);
+  const other = row('other', '99.0.0', '2026-12-07');
+  await useInventory('other', [other, ...base, ...quartz]);
+  const unrelated = await render(true);
   for (const [page] of expected) {
-    const selector = `[data-product="${page}"]`;
-    assert.equal(other(selector).html(), both(selector).html());
+    const selector = `article[data-product="${page}"]`;
+    assert.equal(unrelated(selector).html(), both(selector).html());
   }
 
-  await writeFile(changed, JSON.stringify([{ ...extra, tag_name: 'quartz-v99.0.0' }, ...rows]));
+  await useInventory('updated', [{ ...other, product: 'quartz' }, ...base, ...quartz]);
   const updated = await render(true);
-  assert.equal(updated('[data-product="/quartz/"] a.download').attr('href'), extra.assets[0].browser_download_url);
-  assert.equal(updated('[data-product="/analyser/"]').html(), both('[data-product="/analyser/"]').html());
+  assert.equal(updated('article[data-product="/quartz/"] [data-download]').attr('data-version'), '99.0.0');
+  assert.equal(updated('article[data-product="/analyser/"]').html(), both('article[data-product="/analyser/"]').html());
 
-  await writeFile(changed, JSON.stringify([{ ...rows[2], assets: [rows[2].assets[0]] }]));
+  await useInventory('missing', base.filter((r: { product: string }) => r.product === 'ppmcp'));
   const missing = await render(true);
   for (const [page] of expected) {
-    const card = missing(`[data-product="${page}"]`);
+    const card = missing(`article[data-product="${page}"]`);
     assert.match(card.text(), /coming/i);
-    assert.equal(card.find('a.download').length, 0);
+    assert.equal(card.find('[data-download]').length, 0);
   }
   assert.equal(network.mock.callCount(), 0);
 });

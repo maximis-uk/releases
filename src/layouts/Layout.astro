@@ -1,4 +1,5 @@
 ---
+import CodeBox from '../components/CodeBox.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
@@ -27,6 +28,7 @@ const hasReleases = Object.keys(import.meta.glob('../pages/releases.astro')).len
       <slot />
     </main>
     <Footer />
+    <CodeBox />
   </body>
 </html>
 

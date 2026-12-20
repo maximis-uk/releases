@@ -32,6 +32,7 @@ test('test, build, collection and scan must succeed before upload and deployment
     const nextLines = workflow.slice(workflow.indexOf(step) + step.length);
     assert.match(nextLines, /^\r?\n\s+env:\r?\n\s+GITHUB_TOKEN: \$\{\{ secrets\.GITHUB_TOKEN \}\}/);
   }
+  assert.match(workflow, /- run: npm run build\r?\n\s+env:\r?\n\s+GITHUB_TOKEN: [^\r\n]+\r?\n\s+PUBLIC_GATE_URL: \$\{\{ vars\.GATE_URL \}\}/);
   assert.match(workflow, /uses: actions\/upload-pages-artifact@[^\r\n]+\r?\n\s+with:\r?\n\s+path: dist\s*$/m);
   assert.doesNotMatch(workflow, /continue-on-error:/);
   assert.deepEqual([...workflow.matchAll(/^\s+if: (.+)$/gm)].map(match => match[1].trim()),
