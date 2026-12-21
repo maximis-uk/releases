@@ -130,3 +130,18 @@ test('a missing zip stops collection', t => {
   const { result } = collect(dir, [release('ppmcp-v1.0.0', 'Notes', [missing])]);
   assert.equal(result.status, 1);
 });
+
+test('a notes-only release is collected with an empty asset folder and passes the public scan', t => {
+  const dir = setup(t);
+  const mcp = asset(dir, 'ppmcp.zip', zip('MCP package'));
+  const { result, out } = collect(dir, [
+    release('ppmcp-v1.0.3', 'Notes only', []),
+    release('ppmcp-v1.0.2', 'Older notes', [mcp]),
+  ]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(fs.readFileSync(path.join(out, 'notes', 'release-1.md'), 'utf8'), 'Notes only');
+  assert.deepEqual(fs.readdirSync(path.join(out, 'assets', 'release-1')), []);
+  assert.deepEqual(fs.readdirSync(path.join(out, 'assets', 'release-2')), ['ppmcp.zip']);
+  const checked = scan(out);
+  assert.equal(checked.status, 0, checked.stdout + checked.stderr);
+});
